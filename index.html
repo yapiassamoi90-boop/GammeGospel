@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GammeGospel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1 id="app-title">GammeGospel</h1>
+        <span class="badge-status" id="mic-status">Appuyez pour lancer l'écoute</span>
+    </header>
+
+    <main class="app-container">
+        
+        <section id="section-recherche" class="app-section">
+            <div class="search-bar-container">
+                <input type="text" id="search-input" placeholder="Titre, Artiste ou Lien YouTube...">
+                <button id="search-btn">🔍</button>
+            </div>
+
+            <div id="video-container" class="video-player-container"></div>
+
+            <div id="vidmate-downloader-box" class="vidmate-card hidden">
+                <div class="media-preview-header">
+                    <img id="download-thumbnail" src="" alt="Miniature" class="download-thumb">
+                    <div class="media-meta">
+                        <h4 id="download-title">Titre de la vidéo</h4>
+                        <p id="download-author" class="subtitle">Artiste</p>
+                    </div>
+                </div>
+
+                <div class="download-options">
+                    <div class="format-group">
+                        <h5 class="group-title"><span class="icon">🎵</span> Musique</h5>
+                        <div class="options-grid">
+                            <label class="option-tile">
+                                <input type="radio" name="format-select" value="audio-128k-mp3" checked>
+                                <span class="tile-content">
+                                    <span class="quality">128K</span>
+                                    <span class="ext">(MP3)</span>
+                                </span>
+                            </label>
+                            <label class="option-tile">
+                                <input type="radio" name="format-select" value="audio-256k-mp3">
+                                <span class="tile-content">
+                                    <span class="quality">256K</span>
+                                    <span class="ext">(MP3)</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="format-group">
+                        <h5 class="group-title"><span class="icon">🎥</span> Vidéos</h5>
+                        <div class="options-grid">
+                            <label class="option-tile">
+                                <input type="radio" name="format-select" value="video-360p-mp4">
+                                <span class="tile-content">
+                                    <span class="quality">360p</span>
+                                    <span class="ext">(MP4)</span>
+                                </span>
+                            </label>
+                            <label class="option-tile">
+                                <input type="radio" name="format-select" value="video-720p-mp4">
+                                <span class="tile-content">
+                                    <span class="quality">720p HD</span>
+                                    <span class="ext">(MP4)</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="action-download-btn" class="btn-download-trigger">📥 TÉLÉCHARGER</button>
+            </div>
+
+            <div class="scale-display-card">
+                <div class="scale-info">
+                    <span class="scale-label">Gamme Détectée</span>
+                    <div id="detected-scale">--</div>
+                </div>
+            </div>
+
+            <div class="lyrics-container">
+                <h3>Paroles & Accords</h3>
+                <div id="lyrics-content" class="lyrics-text">
+                    <p style="text-align:center; color:#8a94b4; font-size: 14px;">Recherchez un chant pour afficher ses détails.</p>
+                </div>
+            </div>
+
+            <div id="google-search-shortcut" style="width: 100%;"></div>
+        </section>
+
+        <section id="section-micro" class="app-section hidden">
+            <div class="live-analysis-card">
+                <span class="scale-label">Note en temps réel</span>
+                <div id="live-note" class="note-huge">--</div>
+                <div class="frequency-display"><span id="live-freq">0</span> Hz</div>
+                
+                <div class="suggested-scale-container">
+                    <span class="scale-label">Gamme Suggérée</span>
+                    <div id="live-suggested-scale" style="color: var(--color-primary); font-weight:700; margin-top:5px;">--</div>
+                </div>
+            </div>
+
+            <div class="visualizer-container">
+                <canvas id="wave-canvas"></canvas>
+            </div>
+
+            <div class="controls-container">
+                <button id="mic-toggle-btn" class="btn-round-mic">🎤</button>
+            </div>
+        </section>
+
+        <div style="margin-top: 24px;"></div>
+
+        <div class="dj-equalizer-container">
+            <div class="dj-title">Gospel Audio Equalizer</div>
+            
+            <div class="virtual-decks">
+                <div class="deck" id="deck-left">
+                    <div class="deck-disc">
+                        <div class="deck-center"></div>
+                    </div>
+                </div>
+                <div class="deck" id="deck-right">
+                    <div class="deck-disc">
+                        <div class="deck-center"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="equalizer-bars" id="dj-equalizer">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+
+        <section class="studio-container">
+            <h2 style="font-size: 1.1rem; margin-bottom: 4px;">Studio IA</h2>
+            <p class="studio-subtitle">Séparez les pistes audio (Vocaux et Instruments) de vos chants.</p>
+            <button id="split-audio-btn" class="btn-primary">✨ Accéder au Séparateur de Pistes</button>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <button id="nav-recherche" class="nav-item active">
+            <span style="font-size: 1.3rem;">🔍</span>
+            <span style="font-size: 0.75rem; margin-top: 4px;">Recherche</span>
+        </button>
+        <button id="nav-micro" class="nav-item">
+            <span style="font-size: 1.3rem;">🎤</span>
+            <span style="font-size: 0.75rem; margin-top: 4px;">Micro Live</span>
+        </button>
+    </nav>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

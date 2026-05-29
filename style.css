@@ -1,0 +1,595 @@
+﻿/* ==========================================================================
+   DEVELOPER SIGNATURE: H@B
+   ========================================================================= */
+
+/* ==========================================================================
+   1. VARIABLES & CONFIGURATION GLOBALE (LOOK AMBRE & SOMBRE)
+   ========================================================================== */
+:root {
+    --bg-primary: #0a0c14;       
+    --bg-surface: #131725;       
+    --bg-surface-hover: #1c2237; 
+    --color-primary: #ffca28;    /* 💛 Superbe Jaune Ambre Principal */
+    --color-primary-glow: rgba(255, 202, 40, 0.2);
+    --color-accent: #00e676;     
+    --color-link: #4d7cff;       
+    --text-main: #f1f3f9;        
+    --text-muted: #8a94b4;       
+    --border-color: #22293f;     
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 80px; 
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   2. ENTÊTE (APP HEADER)
+   ========================================================================== */
+.app-header {
+    background-color: var(--bg-surface);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#app-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff, var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.badge-status {
+    background-color: rgba(255, 202, 40, 0.1);
+    color: var(--color-primary);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 202, 40, 0.2);
+}
+
+/* ==========================================================================
+   3. CONTENEUR PRINCIPAL & BOUTONS
+   ========================================================================== */
+.app-container {
+    flex: 1;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.app-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-weight: 600;
+    transition: all 0.2s var(--transition-smooth);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #0a0c14; 
+    padding: 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    width: 100%;
+    box-shadow: 0 4px 12px var(--color-primary-glow);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+    background-color: #e5b523;
+}
+
+.btn-secondary {
+    background-color: var(--border-color);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   4. SECTION RECHERCHE & ACCORDS
+   ========================================================================== */
+.search-bar-container {
+    display: flex;
+    gap: 8px;
+}
+
+#search-input {
+    flex: 1;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+#search-input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+#search-btn {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+    width: 48px;
+    font-size: 1.1rem;
+}
+
+.video-player-container {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   4B. BLOC DE TÉLÉCHARGEMENT DIRECT (STYLE VIDMATE)
+   ========================================================================== */
+.vidmate-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.media-preview-header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.download-thumb {
+    width: 90px;
+    height: 60px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+.media-meta {
+    flex: 1;
+    overflow: hidden;
+}
+
+.media-meta h4 {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin: 0 0 4px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.media-meta .subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.group-title {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    margin: 12px 0 8px 0;
+    font-weight: 700;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.option-tile {
+    position: relative;
+    cursor: pointer;
+}
+
+.option-tile input {
+    position: absolute;
+    opacity: 0;
+    width: 0; 
+    height: 0;
+}
+
+.tile-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-primary);
+    padding: 10px;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    transition: all 0.2s var(--transition-smooth);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.option-tile input:checked + .tile-content {
+    border-color: #ff3b30; 
+    background: rgba(255, 59, 48, 0.08);
+    color: #ffffff;
+}
+
+.tile-content .quality {
+    font-weight: 700;
+}
+
+.tile-content .ext {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.btn-download-trigger {
+    width: 100%;
+    background: #ff3b30;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    padding: 12px;
+    font-weight: 700;
+    margin-top: 16px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}
+
+.btn-download-trigger:active {
+    transform: scale(0.98);
+    background: #e03228;
+}
+
+/* ==========================================================================
+   CARTES D'ACCORDS ET DÉTAILS
+   ========================================================================== */
+.scale-display-card {
+    background: linear-gradient(135deg, var(--bg-surface), #1a1f33);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.scale-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.scale-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+#detected-scale {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.lyrics-container {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+}
+
+.lyrics-container h3 {
+    font-size: 1rem;
+    margin-bottom: 16px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.lyrics-text {
+    background: linear-gradient(135deg, #052e16 0%, #064e3b 100%);
+    color: #f1f3f9 !important;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-md); 
+    font-size: 1.1rem; 
+    line-height: 2.4; 
+    padding: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0, 230, 118, 0.2);
+    overflow-y: auto;
+    max-height: 250px;
+}
+
+.lyrics-text p {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.chord {
+    position: absolute;
+    top: -20px; 
+    font-weight: 800;
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    margin-right: 15px;
+    text-shadow: 0 0 5px rgba(0, 230, 118, 0.5);
+}
+
+/* ==========================================================================
+   5. STUDIO IA : SÉPARATION DES PISTES
+   ========================================================================== */
+.studio-container {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+}
+
+.studio-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   6. SECTION MICRO & VISUALIZER
+   ========================================================================== */
+.live-analysis-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.note-huge {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--color-primary); 
+}
+
+.frequency-display {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background-color: var(--bg-primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.suggested-scale-container {
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+    width: 100%;
+}
+
+.visualizer-container {
+    width: 100%;
+    height: 80px;
+    background-color: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+#wave-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.controls-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-round-mic {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #0a0c14;
+    font-size: 1.6rem;
+}
+
+.btn-round-mic.recording {
+    background-color: var(--color-accent);
+    color: white;
+    animation: pulseMic 1.5s infinite;
+}
+
+@keyframes pulseMic {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   7. NAVIGATION INFÉRIEURE
+   ========================================================================== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+}
+
+.nav-item {
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-muted);
+    width: 50%;
+}
+
+.nav-item.active {
+    color: var(--color-primary);
+}
+
+/* ==========================================================================
+   8. ÉGALISEUR INTERACTIF & DESIGN DISQUES VIRTUAL STUDIO PRO
+   ========================================================================== */
+.dj-equalizer-container {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.dj-title {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* Zone des platines vinyles DJ */
+.virtual-decks {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    padding: 10px 0;
+    background: #0d111e;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.deck {
+    perspective: 800px;
+}
+
+.deck-disc {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #2c3e50 0%, #000000 70%, #111 100%);
+    border: 3px solid #222;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255,255,255,0.2);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deck-disc::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.deck-center {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    border: 2px solid #000;
+    box-shadow: 0 0 5px var(--color-primary);
+}
+
+/* Animation de rotation fluide déclenchée par JS */
+.deck-disc.spinning {
+    animation: spinDeck 2.5s linear infinite;
+}
+
+@keyframes spinDeck {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Rack de l'égaliseur audio */
+.equalizer-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    height: 120px;
+    width: 100%;
+    padding: 12px;
+    background-color: #05070f;
+    border-radius: var(--radius-md);
+    border: 2px solid #1a2035;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Simulation des segments de LED du VU-Mètre */
+.equalizer-bars .bar {
+    flex: 1;
+    max-width: 16px;
+    height: 8px;
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(to top, #00e676 0%, #00e676 50%, #ffca28 70%, #ff3b30 90%, #ff3b30 100%);
+    background-size: 100% 6px; 
+    background-image: linear-gradient(to bottom, rgba(5, 7, 15, 1) 2px, transparent 2px), 
+                      linear-gradient(to top, #00e676 0%, #ffca28 65%, #ff3b30 100%);
+    filter: drop-shadow(0px 0px 4px rgba(0, 230, 118, 0.4));
+    transition: height 0.07s cubic-bezier(0, 0.5, 0.5, 1);
+}
